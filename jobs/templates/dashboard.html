@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Board Platform | Welcome</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0066ff;
+            --secondary: #f57c00;
+            --dark: #1a1a2e;
+            --light: #f5f5f5;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: rgba(26, 26, 46, 0.95) !important;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .hero-section {
+            padding: 80px 20px;
+            text-align: center;
+            color: white;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-section h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero-section p {
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            opacity: 0.95;
+        }
+
+        .card-feature {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 15px 0;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            height: 100%;
+        }
+
+        .card-feature:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-feature i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .card-feature h5 {
+            color: var(--dark);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, #0052cc 100%);
+            border: none;
+            padding: 12px 40px;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: all 0.3s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 102, 255, 0.3);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, var(--secondary) 0%, #e64a19 100%);
+            border: none;
+            padding: 12px 40px;
+            font-weight: 600;
+            border-radius: 50px;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(245, 124, 0, 0.3);
+            color: white;
+            text-decoration: none;
+        }
+
+        .features-grid {
+            background: white;
+            padding: 60px 20px;
+            border-radius: 20px;
+            margin: 40px 0;
+        }
+
+        .feature-item {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .feature-item i {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .stats-section {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px 20px;
+            border-radius: 15px;
+            margin: 30px 0;
+            color: white;
+        }
+
+        .stat-box {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--secondary);
+        }
+
+        .quick-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .quick-link-btn {
+            background: white;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            padding: 15px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .quick-link-btn:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .footer {
+            background: rgba(26, 26, 46, 0.95);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .api-endpoints {
+            background: #f5f5f5;
+            padding: 40px 20px;
+            border-radius: 15px;
+            margin: 30px 0;
+        }
+
+        .endpoint-card {
+            background: white;
+            padding: 20px;
+            margin: 10px 0;
+            border-left: 4px solid var(--primary);
+            border-radius: 8px;
+        }
+
+        .endpoint-method {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-right: 10px;
+        }
+
+        .endpoint-method.get {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .endpoint-method.post {
+            background: #cfe2ff;
+            color: #084298;
+        }
+
+        .endpoint-method.patch {
+            background: #fff3cd;
+            color: #664d03;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: white;
+            margin: 40px 0 30px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container-xl">
+            <a class="navbar-brand fw-bold" href="/">
+                <i class="bi bi-briefcase-fill"></i> Job Board
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <div class="ms-auto">
+                    <a href="http://127.0.0.1:8000/api/" class="btn btn-outline-light btn-sm me-2">
+                        <i class="bi bi-diagram-3"></i> API
+                    </a>
+                    <a href="http://127.0.0.1:8000/admin/" class="btn btn-light btn-sm">
+                        <i class="bi bi-gear-fill"></i> Admin
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero-section">
+        <div class="container-xl">
+            <h1><i class="bi bi-lightning-fill"></i> Job Board Platform</h1>
+            <p>Professional job listing and application management system</p>
+            <div class="quick-links">
+                <a href="http://127.0.0.1:8000/api/jobs/" class="quick-link-btn">
+                    <i class="bi bi-briefcase"></i><br>Browse Jobs
+                </a>
+                <a href="http://127.0.0.1:8000/api/candidates/" class="quick-link-btn">
+                    <i class="bi bi-person-circle"></i><br>Candidates
+                </a>
+                <a href="http://127.0.0.1:8000/api/employers/" class="quick-link-btn">
+                    <i class="bi bi-building"></i><br>Employers
+                </a>
+                <a href="http://127.0.0.1:8000/api/applications/" class="quick-link-btn">
+                    <i class="bi bi-file-earmark-check"></i><br>Applications
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <div class="container-xl">
+        <div class="features-grid">
+            <h2 class="text-center mb-5">✨ Core Features</h2>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="card-feature">
+                        <i class="bi bi-search"></i>
+                        <h5>Advanced Search</h5>
+                        <p>Filter jobs by keyword, experience level, job type, location, salary, and remote availability</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card-feature">
+                        <i class="bi bi-file-earmark-pdf"></i>
+                        <h5>Resume Management</h5>
+                        <p>Upload and manage multiple resumes with PDF, DOC, and DOCX support</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card-feature">
+                        <i class="bi bi-graph-up"></i>
+                        <h5>Application Tracking</h5>
+                        <p>Track applications through complete workflow: applied → reviewing → accepted</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card-feature">
+                        <i class="bi bi-briefcase-fill"></i>
+                        <h5>Job Management</h5>
+                        <p>Post and manage job listings with detailed job descriptions and requirements</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card-feature">
+                        <i class="bi bi-bar-chart"></i>
+                        <h5>Analytics</h5>
+                        <p>View comprehensive statistics on applications and job performance</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card-feature">
+                        <i class="bi bi-shield-lock"></i>
+                        <h5>Admin Panel</h5>
+                        <p>Full management interface for employers, candidates, and applications</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Requirements Section -->
+    <div class="container-xl">
+        <div class="section-title">📋 Requirements</div>
+        <div class="stats-section">
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="stat-box">
+                        <div class="stat-number">✓</div>
+                        <p>Python 3.x</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stat-box">
+                        <div class="stat-number">✓</div>
+                        <p>Django 4.2</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stat-box">
+                        <div class="stat-number">✓</div>
+                        <p>Django REST Framework</p>
+                    </div>
+                </div>
+            </div>
+            <p style="margin-top: 20px; font-size: 1.1rem;">All dependencies are already installed!</p>
+        </div>
+    </div>
+
+    <!-- Setup Instructions -->
+    <div class="container-xl">
+        <div class="section-title">🚀 Quick Start</div>
+        <div class="features-grid">
+            <div class="row">
+                <div class="col-lg-6">
+                    <div style="background: #f5f5f5; padding: 25px; border-radius: 10px; margin: 10px 0;">
+                        <h5 class="mb-3"><i class="bi bi-terminal"></i> Terminal Commands</h5>
+                        <code style="display: block; white-space: pre-wrap; background: white; padding: 15px; border-radius: 5px; overflow-x: auto;">
+cd d:\project\intern\codealpha\task-2
+
+python manage.py migrate
+
+python manage.py populate_data
+
+python manage.py runserver
+                        </code>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div style="background: #f5f5f5; padding: 25px; border-radius: 10px; margin: 10px 0;">
+                        <h5 class="mb-3"><i class="bi bi-key"></i> Default Credentials</h5>
+                        <table class="table table-sm">
+                            <tr>
+                                <th>Username:</th>
+                                <td><strong>admin</strong></td>
+                            </tr>
+                            <tr>
+                                <th>Password:</th>
+                                <td><strong>password123</strong></td>
+                            </tr>
+                            <tr>
+                                <th>Admin URL:</th>
+                                <td><a href="http://127.0.0.1:8000/admin/" target="_blank">Admin Panel</a></td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- API Endpoints -->
+    <div class="container-xl">
+        <div class="section-title">🌐 API Endpoints</div>
+        <div class="api-endpoints">
+            <div class="row">
+                <div class="col-md-6">
+                    <h6 class="mb-3">Job Operations</h6>
+                    <div class="endpoint-card">
+                        <span class="endpoint-method get">GET</span>
+                        <code>/api/jobs/</code>
+                        <p class="mb-0"><small>Browse all jobs with filters</small></p>
+                    </div>
+                    <div class="endpoint-card">
+                        <span class="endpoint-method post">POST</span>
+                        <code>/api/jobs/</code>
+                        <p class="mb-0"><small>Post a new job</small></p>
+                    </div>
+                    <div class="endpoint-card">
+                        <span class="endpoint-method post">POST</span>
+                        <code>/api/jobs/{id}/apply/</code>
+                        <p class="mb-0"><small>Apply for a job</small></p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <h6 class="mb-3">Applications & Reporting</h6>
+                    <div class="endpoint-card">
+                        <span class="endpoint-method get">GET</span>
+                        <code>/api/applications/my_applications/</code>
+                        <p class="mb-0"><small>View your applications</small></p>
+                    </div>
+                    <div class="endpoint-card">
+                        <span class="endpoint-method get">GET</span>
+                        <code>/api/reports/application-statistics/</code>
+                        <p class="mb-0"><small>View application statistics</small></p>
+                    </div>
+                    <div class="endpoint-card">
+                        <span class="endpoint-method patch">PATCH</span>
+                        <code>/api/applications/{id}/update_status/</code>
+                        <p class="mb-0"><small>Update application status</small></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Access Points -->
+    <div class="container-xl">
+        <div class="section-title">🔑 Access Points</div>
+        <div class="row mb-5">
+            <div class="col-md-6">
+                <div class="card-feature text-center">
+                    <i class="bi bi-diagram-3"></i>
+                    <h5>REST API</h5>
+                    <a href="http://127.0.0.1:8000/api/" class="btn btn-primary btn-sm" target="_blank">
+                        http://127.0.0.1:8000/api/
+                    </a>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card-feature text-center">
+                    <i class="bi bi-gear-fill"></i>
+                    <h5>Admin Panel</h5>
+                    <a href="http://127.0.0.1:8000/admin/" class="btn btn-secondary btn-sm" target="_blank">
+                        http://127.0.0.1:8000/admin/
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <div class="container-xl">
+            <h5 class="mb-3">Job Board Platform</h5>
+            <p>Professional job listing and application management system built with Django</p>
+            <p class="text-muted mb-0">© 2024 CodeAlpha. All rights reserved.</p>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
